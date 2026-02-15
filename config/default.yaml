@@ -1,0 +1,43 @@
+# Default configuration for Cohere Text Embedding workflow
+
+# Embedding model configuration
+model:
+  # Available models:
+  #   embed-english-v3.0       (1024 dimensions)
+  #   embed-multilingual-v3.0  (1024 dimensions)
+  #   embed-english-light-v3.0 (384 dimensions)
+  #   embed-multilingual-light-v3.0 (384 dimensions)
+  name: "embed-english-v3.0"
+
+# Input configuration
+input:
+  # Input type determines how the model treats the text.
+  # Options: search_document, search_query, classification, clustering, image
+  input_type: "search_document"
+
+  # Truncation strategy for texts exceeding the model's context length.
+  # Options: NONE, START, END
+  truncate: "END"
+
+# Embedding output configuration
+embedding:
+  # Embedding types to request. Can specify multiple.
+  # Options: float, int8, uint8, binary, ubinary
+  types:
+    - "float"
+
+# Batching configuration
+batching:
+  # Whether to enable automatic batching (splits texts into chunks of 96)
+  enabled: true
+
+  # Maximum number of concurrent threads for batch processing
+  max_workers: 64
+
+# Embed jobs configuration (for large-scale async processing)
+embed_jobs:
+  # Poll interval in seconds when waiting for job completion
+  poll_interval: 2.0
+
+  # Timeout in seconds (null for no timeout)
+  timeout: null
